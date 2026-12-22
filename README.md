@@ -1,6 +1,6 @@
 # Présentation RSE en HTML
 
-Diaporama de 16 diapositives pour l'oral du module « Responsabilité éthique et sociétale du manager » (CESI).
+Diaporama de 19 diapositives pour l'oral du projet RSE (CESI).
 HTML, CSS et JavaScript simples, sans outil de compilation : il suffit d'un navigateur.
 
 ## Ouvrir la présentation
@@ -50,7 +50,7 @@ Tout se passe dans `js/slides.js`. Chaque diapositive est un objet :
 {
   id: "mission",                                        // ancre dans l'adresse
   kicker: { mark: "G", tone: "g", label: "Gouvernance" }, // pastille au-dessus du titre
-  title: "Une entreprise à mission depuis 2024",
+  title: "D’une banque mutualiste à une entreprise à mission",
   rows: [                                               // lignes de blocs, de haut en bas
     { cols: "2fr 3fr", grow: true, blocks: [ ...blocs... ] }
   ],
@@ -59,7 +59,7 @@ Tout se passe dans `js/slides.js`. Chaque diapositive est un objet :
 }
 ```
 
-Options d'une ligne : `cols` donne la largeur des colonnes (égales par défaut), `grow: true` lui fait prendre la hauteur restante, `end: true` la colle en bas de la diapositive. Sur téléphone, les colonnes s'empilent toutes seules.
+Options d'une ligne : `cols` donne la largeur des colonnes (égales par défaut), `grow: true` lui fait prendre la hauteur restante, `end: true` la colle en bas de la diapositive, `mid: true` centre verticalement ses blocs au lieu de les étirer. Sur téléphone, les colonnes s'empilent toutes seules.
 
 Tons : `"g"` Gouvernance (rouge), `"e"` Environnement (vert), `"s"` Social (turquoise), `"r"` alerte (rouge foncé).
 Icônes : n'importe quel nom d'icône « solid » de Font Awesome 6, sans le préfixe `fa-` (voir fontawesome.com/icons).
@@ -80,9 +80,8 @@ Pour la couverture et la conclusion : `layout: "cover"` avec `eyebrow`, `title`,
 | `steps` | `items` : `{ title, text }` | Frise chronologique |
 | `alert` | `value`, `text`, `cite` | Chiffre d'alerte sur fond rouge |
 | `esg` | `title`, `note`, `pills` : `{ mark, tone, label }` | Bandeau E, S, G |
-| `toc` | `items` : `{ mark, tone, title, text }` | Sommaire |
+| `toc` | `group` (titre de l'encadré), `items` : `{ num, tone, tag, title, text, group }` ; les étapes avec `group: true` sont réunies dans l'encadré | Sommaire lu de haut en bas |
 | `thread` | `text` | Phrase clé sur fond clair |
-| `todo` | `label`, `text` | Encadré en pointillés à compléter |
 | `links` | `items` : `{ text, url }` | Liste de sources (liens https) |
 | `text` | `text` | Paragraphe simple |
 
@@ -95,4 +94,4 @@ Les couleurs sont des variables en haut de `css/styles.css` (`--dark`, `--green`
 ## Bon à savoir
 
 - Tous les textes de `slides.js` sont affichés comme du texte : une balise HTML écrite dedans s'affiche telle quelle, elle n'est pas interprétée.
-- Avant l'oral, remplacer les crochets de la diapositive 9 (« Mes mesures ») par les chiffres réels, ou supprimer ce bloc.
+- La typographie française est automatique : espaces insécables avant « : ; ? ! », dans les nombres (1 878, 1,2 M€, 42 %) et traits d'union insécables dans les noms propres (Normandie-Seine). On écrit des espaces normales dans `slides.js`.

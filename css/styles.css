@@ -64,12 +64,13 @@ a { color: var(--green); }
 .mark.g { background: var(--red); color: var(--light); }
 .mark.e { background: var(--green); color: var(--light); }
 .mark.s { background: var(--teal); color: var(--ink); }
-.title { font-size: var(--fs-h2); font-weight: 700; margin-bottom: calc(var(--gap) * .4); }
+.title { font-size: var(--fs-h2); font-weight: 700; margin-bottom: calc(var(--gap) * .4); text-wrap: balance; }
 
 /* Lignes de blocs : colonnes sur ordinateur, empilées sur téléphone */
 .row { display: grid; grid-template-columns: var(--cols, minmax(0, 1fr)); gap: var(--gap); }
 .row.grow { flex: 1; }
 .row.end { margin-top: auto; }
+.row.mid { align-items: center; }
 .src { font-size: var(--fs-s); color: var(--mute); margin-top: auto; }
 .row.end + .src { margin-top: 0; }
 
@@ -133,30 +134,37 @@ td:first-child { font-weight: 600; color: var(--dark); width: 38%; }
 .bv { font: 700 calc(var(--fs-big) * .6)/1 var(--head); color: var(--dark); }
 .bl { color: var(--mute); }
 
-/* Grille ESG, sommaire, encadré à compléter, sources */
+/* Grille ESG, sommaire, sources */
 .esg { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 .pills { display: flex; flex-wrap: wrap; gap: calc(var(--gap) * .6); }
 .pill { display: flex; align-items: center; gap: .6em; background: var(--light); border-radius: 999px; padding: .35em 1.1em .35em .35em; font-weight: 600; }
-.toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: calc(var(--gap) * 1.4) calc(var(--gap) * 3); }
+.toc { display: flex; flex-direction: column; justify-content: center; gap: calc(var(--gap) * .8); }
 .ti { display: flex; align-items: center; gap: var(--gap); }
-.todo { border: 3px dashed var(--teal); border-radius: var(--r); padding: calc(var(--gap) * .7) var(--gap); }
-.todo b { color: var(--dark); margin-right: .6em; }
+.ti h3 { display: flex; align-items: center; flex-wrap: wrap; gap: .45em; }
+.tag { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 .4em; border-radius: 999px; background: var(--dark); color: var(--light); font: 700 var(--fs-s)/1 var(--head); }
+.tag.g { background: var(--red); }
+.tag.e { background: var(--green); }
+.tag.s { background: var(--teal); color: var(--ink); }
+/* Encadré qui réunit les trois critères ESG ; les pastilles restent alignées avec celles du dessus */
+.tgrp { display: flex; flex-direction: column; gap: calc(var(--gap) * .8); margin: 0 calc(var(--gap) * -.8); padding: calc(var(--gap) * .7) calc(var(--gap) * .8); border-radius: var(--r); background: var(--tint); }
+.tgl { font: 700 var(--fs-s)/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
 .links { margin: 0; padding-left: 1.2em; color: var(--soft); }
 .links li + li { margin-top: .7em; }
 
-/* Couverture et conclusion */
-.cover .frame { justify-content: center; position: relative; padding-bottom: clamp(24px, calc(var(--u) * 5.5), 110px); }
-.cv { max-width: 58%; display: flex; flex-direction: column; gap: calc(var(--gap) * 1.2); }
-.cover .eyebrow { font-weight: 600; color: var(--ondark); }
-.cover h1 { font-size: clamp(34px, calc(var(--u) * 4.9), 100px); color: var(--light); }
-.cover .sub { font-size: var(--fs-h3); color: var(--ondark); }
-.cover .by { color: var(--ondark); margin-top: var(--gap); }
+/* Couverture et conclusion : tout est centré, les pastilles E S G au-dessus du titre */
+.cover .frame { justify-content: center; align-items: center; text-align: center; padding-bottom: clamp(24px, calc(var(--u) * 5.5), 110px); }
+.cv { width: 100%; max-width: 1200px; display: flex; flex-direction: column; align-items: center; gap: calc(var(--gap) * 1.1); }
+.cover .eyebrow { font-weight: 600; color: var(--ondark); letter-spacing: .04em; }
+.cover h1 { max-width: 22ch; font-size: clamp(30px, calc(var(--u) * 4.6), 92px); color: var(--light); text-wrap: balance; }
+.cover .sub { max-width: 44ch; font-size: var(--fs-h3); color: var(--ondark); text-wrap: balance; }
+.cover .by { color: var(--ondark); margin-top: calc(var(--gap) * .6); }
 .cover .by b { color: var(--light); }
-.orbs { position: absolute; right: clamp(16px, calc(var(--u) * 7), 140px); top: 50%; transform: translateY(-50%); width: calc(var(--u) * 27); height: calc(var(--u) * 24); }
-.orb { position: absolute; width: 50%; aspect-ratio: 1; border-radius: 50%; border: calc(var(--u) * .45) solid var(--light); display: grid; place-items: center; font: 700 calc(var(--u) * 6)/1 var(--head); }
-.orb.g { left: 25%; top: 0; background: var(--red); color: var(--light); }
-.orb.e { left: 0; bottom: 0; background: var(--green); color: var(--light); }
-.orb.s { right: 0; bottom: 0; background: var(--teal); color: var(--ink); }
+.orbs { --o: clamp(48px, calc(var(--u) * 6), 120px); display: flex; margin-bottom: calc(var(--gap) * .3); }
+.orb { width: var(--o); height: var(--o); border-radius: 50%; border: max(3px, calc(var(--o) * .07)) solid var(--dark); display: grid; place-items: center; font: 700 calc(var(--o) * .44)/1 var(--head); }
+.orb + .orb { margin-left: calc(var(--o) * -.16); }
+.orb.e { background: var(--green); color: var(--light); }
+.orb.s { background: var(--teal); color: var(--ink); }
+.orb.g { background: var(--red); color: var(--light); }
 
 /* =========================================================
    Barre de navigation, progression, notes
@@ -180,11 +188,11 @@ td:first-child { font-weight: 600; color: var(--dark); width: 38%; }
    ========================================================= */
 @media (max-width: 860px) {
   .row, .tiles, .rows.grid2 .list { grid-template-columns: minmax(0, 1fr) !important; }
-  .toc { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
-  .cv { max-width: none; }
-  .orbs { position: static; transform: none; width: auto; height: auto; display: flex; gap: 8px; order: -1; }
-  .orb { position: static; width: 64px; border-width: 3px; font-size: 30px; }
   .bars { height: 200px; }
+}
+/* Écran très bas (téléphone à l'horizontale) : la couverture tient sans les pastilles */
+@media (max-height: 520px) {
+  .cover .orbs { display: none; }
 }
 @media (max-width: 600px) {
   .foot { display: none; }

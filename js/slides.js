@@ -6,7 +6,7 @@
      id       ancre dans l'adresse (#sommaire), lettres, chiffres et tirets
      kicker   pastille et rubrique au-dessus du titre { mark, tone, label }
      title    titre de la diapositive
-     rows     lignes de blocs ; chaque ligne : { cols, grow, end, blocks: [...] }
+     rows     lignes de blocs ; chaque ligne : { cols, grow, end, mid, blocks: [...] }
               cols = largeurs des colonnes, ex. "2fr 3fr" (égales par défaut)
      source   ligne de source en bas
      notes    notes d'orateur (touche N)
@@ -17,7 +17,7 @@
    Les types de blocs sont décrits dans README.md.
    ========================================================= */
 window.DECK = {
-  footer: "Romain Murier · CESI · Responsabilité éthique et sociétale du manager",
+  footer: "Romain Murier · CESI · Projet RSE",
 
   slides: [
     {
@@ -26,8 +26,8 @@ window.DECK = {
       eyebrow: "Projet RSE · CESI",
       title: "Une entreprise à mission, vue par un développeur",
       subtitle: "La RSE au Crédit Agricole Normandie-Seine, lue avec les critères ESG",
-      byline: ["Romain Murier · alternant développeur", "CESI · Responsabilité éthique et sociétale du manager"],
-      notes: "Bonjour. Je suis alternant développeur au Crédit Agricole Normandie-Seine. Mon projet RSE analyse une entreprise devenue société à mission en 2024, et ce que je peux faire à mon échelle de développeur. Je le présente avec la grille ESG : environnement, social, gouvernance."
+      byline: ["Romain Murier", "Alternant développeur au Crédit Agricole Normandie-Seine"],
+      notes: "Bonjour. Je suis alternant développeur au Crédit Agricole Normandie-Seine. Mon projet porte sur la RSE de mon entreprise, devenue société à mission en 2024, et sur ce que je peux faire à mon échelle de développeur. Je le présente avec la grille ESG : gouvernance, environnement et social."
     },
 
     {
@@ -35,17 +35,19 @@ window.DECK = {
       kicker: { label: "Plan de l’exposé" },
       title: "Sommaire",
       rows: [
-        { blocks: [{ type: "toc", items: [
-          { mark: "1", title: "Introduction", text: "RSE, engagement citoyen, manager éthique" },
-          { mark: "G", tone: "g", title: "Gouvernance", text: "Une entreprise à mission" },
-          { mark: "E", tone: "e", title: "Environnement", text: "De l’entreprise à mon code" },
-          { mark: "S", tone: "s", title: "Social", text: "Inclusion, jeunes et engagement" },
-          { mark: "5", title: "Retour d’expérience", text: "Réussites, limites, pistes" },
-          { mark: "6", title: "Compétences", text: "Ma posture de futur manager" }
-        ] }] },
-        { end: true, blocks: [{ type: "thread", text: "Fil conducteur : pour chaque critère, ce que fait l’entreprise, puis ce que je fais à mon échelle" }] }
+        { cols: "3fr 2fr", grow: true, mid: true, blocks: [
+          { type: "toc", group: "Les trois critères ESG", items: [
+            { num: "1", title: "Introduction", text: "La RSE, l’entreprise et mon poste" },
+            { num: "2", tone: "g", tag: "G", group: true, title: "Gouvernance", text: "Une entreprise à mission et ses objectifs" },
+            { num: "3", tone: "e", tag: "E", group: true, title: "Environnement", text: "De l’entreprise à mon code" },
+            { num: "4", tone: "s", tag: "S", group: true, title: "Social", text: "Inclusion, mécénat, accessibilité" },
+            { num: "5", title: "Bilan", text: "Axes de progrès et retour d’expérience" },
+            { num: "6", title: "Compétences", text: "Ce que je retiens pour la suite" }
+          ] },
+          { type: "card", style: "deep", icon: "route", tone: "s", title: "Fil conducteur", text: "Pour chaque critère : ce que fait l’entreprise, puis, quand c’est possible, ce que je fais à mon échelle de développeur." }
+        ] }
       ],
-      notes: "Après l’introduction, je traite la RSE avec les trois critères ESG. Pour chacun, je montre d’abord ce que fait l’entreprise, puis ce que je fais moi-même. Je termine par mon retour d’expérience et les compétences acquises."
+      notes: "Le plan est en six parties. Après l’introduction, je traite la RSE avec les trois critères ESG, en commençant par la gouvernance, puis l’environnement et le social. Pour chacun, je montre ce que fait l’entreprise, puis ce que je fais moi-même quand j’ai un levier. Je termine par un bilan et les compétences que je retiens."
     },
 
     {
@@ -56,7 +58,7 @@ window.DECK = {
         { blocks: [
           { type: "card", icon: "earth-europe", title: "RSE", text: "Intégrer les enjeux sociaux, environnementaux et éthiques dans son activité, au-delà de la loi.", ref: "Commission européenne (2011), norme ISO 26000" },
           { type: "card", icon: "handshake-angle", title: "Engagement citoyen", text: "Agir pour l’intérêt général : bénévolat, mécénat, solidarité avec son territoire." },
-          { type: "card", icon: "user-tie", title: "Manager éthique", text: "Décider en pesant l’impact sur les personnes et la société, et montrer l’exemple." }
+          { type: "card", icon: "scale-balanced", title: "Éthique professionnelle", text: "Agir de façon responsable dans son propre travail : respecter les personnes, les données et les ressources." }
         ] },
         { blocks: [{ type: "esg", title: "Ma grille de lecture : ESG", note: "Dans « RSE », le E veut dire « Entreprises »", pills: [
           { mark: "E", tone: "e", label: "Environnement" },
@@ -64,7 +66,7 @@ window.DECK = {
           { mark: "G", tone: "g", label: "Gouvernance" }
         ] }] }
       ],
-      notes: "La RSE, c’est la prise en compte volontaire des enjeux sociaux, environnementaux et éthiques. L’engagement citoyen, c’est agir pour l’intérêt général. Le manager éthique décide en pesant l’impact de ses choix et montre l’exemple. Pour structurer l’analyse, j’utilise les critères ESG. Attention au sigle : dans RSE, le E veut dire Entreprises."
+      notes: "La RSE, c’est la prise en compte volontaire des enjeux sociaux, environnementaux et éthiques. L’engagement citoyen, c’est agir pour l’intérêt général. L’éthique professionnelle, c’est la façon dont chacun applique ces principes dans son propre travail, même sans pouvoir de décision : c’est mon cas. Pour structurer l’analyse, j’utilise les critères ESG. Attention au sigle : dans RSE, le E veut dire Entreprises."
     },
 
     {
@@ -78,29 +80,30 @@ window.DECK = {
           { type: "stat", value: "64 %", text: "de femmes parmi les salariés" },
           { type: "stat", value: "2", text: "sites administratifs : Bois-Guillaume et Évreux" }
         ] },
-        { blocks: [{ type: "card", style: "deep", icon: "code", tone: "e", title: "Mon poste : alternant développeur", text: "En interne à la caisse régionale. Les sites et applications clients sont gérés au niveau national, pas par mon équipe." }] }
+        { blocks: [{ type: "card", style: "deep", icon: "code", tone: "e", title: "Mon poste : alternant développeur", text: "Mon équipe développe les applications internes de la caisse, utilisées par les collaborateurs. Les sites et applications pour les clients sont gérés au niveau national." }] }
       ],
-      source: "Sources : rapport financier annuel 2025 (p. 69 et 93) ; L’Union agricole, mai 2026",
-      notes: "La caisse régionale couvre la Seine-Maritime et l’Eure, avec environ 1 900 salariés et 115 agences. Une vingtaine d’agences ont fermé en 2025. Je suis alternant développeur en interne. Point important pour la suite : les sites clients sont gérés au niveau national, donc mes leviers se limitent à ce que je développe."
+      source: "Sources : rapport annuel 2025 de la caisse ; L’Union agricole, mai 2026",
+      notes: "La caisse régionale couvre la Seine-Maritime et l’Eure, avec près de 1 900 salariés et 115 agences. Je suis alternant développeur : mon équipe développe les applications internes, celles qu’utilisent les collaborateurs de la caisse. Les sites et applications destinés aux clients sont gérés au niveau national, donc mes leviers se limitent à ce que nous développons en interne."
     },
 
     {
       id: "mission",
       kicker: { mark: "G", tone: "g", label: "Gouvernance" },
-      title: "Une entreprise à mission depuis 2024",
+      title: "D’une banque mutualiste à une entreprise à mission",
       rows: [
         { cols: "2fr 3fr", grow: true, blocks: [
-          { type: "quote", label: "Raison d’être", text: "« agir chaque jour […] dans l’intérêt de ses clients et de la société »", note: "Inscrite dans les statuts avec 5 objectifs de mission" },
+          { type: "quote", label: "Raison d’être de la caisse", text: "« agir chaque jour […] dans l’intérêt de ses clients et de la société »", note: "Inscrite dans les statuts, avec cinq objectifs de mission" },
           { type: "steps", items: [
-            { title: "Juillet 2024", text: "Le statut de société à mission entre dans les statuts" },
-            { title: "Comité de mission", text: "13 membres, internes et externes à l’entreprise" },
-            { title: "2025", text: "5 réunions du comité, ateliers avec tous les salariés" },
-            { title: "Fin 2025", text: "Avis favorable de l’organisme tiers indépendant" }
+            { title: "Depuis plus d’un siècle", text: "Une banque coopérative et mutualiste, ancrée dans l’Eure et la Seine-Maritime" },
+            { title: "2019", text: "Le Groupe Crédit Agricole adopte sa raison d’être" },
+            { title: "13 juin 2024", text: "L’assemblée générale vote le statut de société à mission" },
+            { title: "8 juillet 2024", text: "Le statut est inscrit au registre du commerce" },
+            { title: "2025", text: "Comité de mission de 13 membres, avis favorable d’un organisme indépendant" }
           ] }
         ] }
       ],
-      source: "Source : rapport financier annuel 2025, p. 15 et rapport sur le gouvernement d’entreprise",
-      notes: "Depuis juillet 2024, la caisse est société à mission : sa raison d’être et cinq objectifs sont inscrits dans ses statuts. Un comité de mission de 13 membres suit leur mise en œuvre ; il s’est réuni cinq fois en 2025. La mission a été présentée à tous les salariés lors d’ateliers. Fin 2025, un organisme tiers indépendant a confirmé que les objectifs étaient respectés."
+      source: "Sources : rapport annuel 2025 de la caisse ; convocation à l’assemblée générale du 13 juin 2024",
+      notes: "Les valeurs sont anciennes : la caisse est une banque coopérative et mutualiste depuis plus d’un siècle, et le Groupe a adopté sa raison d’être en 2019. Le statut juridique de société à mission, lui, date de 2024 : voté en assemblée générale le 13 juin, il figure au registre du commerce depuis le 8 juillet. Le rapport annuel explique que la raison d’être et cinq objectifs sont désormais écrits dans les statuts. Un comité de mission de 13 membres, internes et externes, suit leur mise en œuvre : il s’est réuni cinq fois en 2025. Fin 2025, un organisme tiers indépendant a confirmé que la mission était bien exécutée."
     },
 
     {
@@ -110,14 +113,32 @@ window.DECK = {
       rows: [
         { blocks: [{ type: "table", head: ["Objectif de mission", "Résultat 2025"], rows: [
           ["Accueillir tous les clients", "97,7 % des habitants à moins de 15 minutes d’un point de service"],
-          ["Développer l’économie du territoire", "26 % du résultat réinvesti localement, près de 900 projets locaux soutenus"],
+          ["Développer l’économie du territoire", "26 % du résultat réinvesti sur le territoire"],
           ["Agir pour l’égalité des chances", "243 jeunes en stage ou alternance, pour un objectif de 180"],
-          ["Favoriser l’épanouissement des salariés", "Lancement du mécénat de compétences et du mentorat"],
-          ["Accompagner les transitions", "4 989 clients conseillés, parc photovoltaïque à Évreux"]
+          ["Favoriser l’épanouissement des salariés et des élus", "Lancement du mécénat de compétences et du mentorat"],
+          ["Accompagner les transitions énergétique et environnementale", "4 989 clients accompagnés par un conseiller sur leur transition"]
         ] }] }
       ],
-      source: "Source : rapport financier annuel 2025, rapport sur le gouvernement d’entreprise",
-      notes: "Voici les cinq objectifs et un résultat marquant pour chacun en 2025. Le plus parlant pour l’égalité des chances : 243 jeunes accueillis, au-delà de l’objectif de 180. Pour les salariés, l’année a vu le lancement du mécénat de compétences, sur lequel je reviendrai avec un regard critique."
+      source: "Source : rapport annuel 2025 de la caisse, bilan de la mission",
+      notes: "Voici les cinq objectifs inscrits dans les statuts, avec un résultat marquant pour chacun, tel que le rapport annuel le présente. Le plus parlant pour l’égalité des chances : 243 jeunes accueillis, au-delà de l’objectif de 180. Pour la transition, il s’agit des clients que les conseillers accompagnent dans leurs propres projets, par exemple la rénovation de leur logement. Je détaille ensuite deux objectifs avec des exemples : le développement du territoire et le mécénat."
+    },
+
+    {
+      id: "territoire",
+      kicker: { mark: "G", tone: "g", label: "Gouvernance · objectif 2" },
+      title: "26 % du résultat réinvesti : des exemples",
+      rows: [
+        { blocks: [
+          { type: "card", icon: "rocket", tone: "g", title: "Village by CA Rouen", text: "Un accélérateur de jeunes entreprises : 9 nouvelles en 2025, 72 depuis sa création." },
+          { type: "card", icon: "industry", tone: "g", title: "Entreprises normandes", text: "17 entreprises soutenues depuis 2021, pour 100 M€. Par exemple, une usine capable de recycler jusqu’à 15 000 tonnes de PVC par an." }
+        ] },
+        { blocks: [
+          { type: "card", icon: "building", tone: "g", title: "Immobilier", text: "Des résidences seniors à Mont-Saint-Aignan et Yvetot, des logements étudiants au Havre, des friches réhabilitées." },
+          { type: "card", icon: "people-group", tone: "g", title: "Caisses locales", text: "Près de 900 projets locaux accompagnés en 2025, pour 1,2 M€." }
+        ] }
+      ],
+      source: "Sources : rapport annuel 2025 de la caisse ; La Gazette, février 2026 ; Rouen Normandy Invest, février 2026",
+      notes: "Le deuxième objectif se traduit par le réinvestissement de 26 % du résultat sur le territoire. Concrètement : le Village by CA de Rouen accompagne des jeunes entreprises, 72 depuis sa création. Une filiale prend des participations dans des entreprises normandes, comme une usine de recyclage de PVC. Une autre filiale investit dans l’immobilier : résidences seniors, logements étudiants, friches réhabilitées. Enfin, les caisses locales, animées par des élus, ont soutenu près de 900 projets locaux en 2025."
     },
 
     {
@@ -133,13 +154,13 @@ window.DECK = {
           ] },
           { type: "rows", title: "Pourquoi c’est de la RSE", items: [
             { mark: "G", tone: "g", text: "Conformité et maîtrise des risques" },
-            { mark: "S", tone: "s", text: "Respect de la vie privée des clients" },
+            { mark: "S", tone: "s", text: "Respect de la vie privée des clients et des collaborateurs" },
             { mark: "E", tone: "e", text: "Moins de données traitées, moins de ressources consommées" }
           ] }
         ] },
-        { end: true, blocks: [{ type: "thread", text: "Un geste déjà en place, que je relie aux trois critères ESG" }] }
+        { end: true, blocks: [{ type: "thread", text: "Un geste déjà en place, qui touche les trois critères ESG" }] }
       ],
-      notes: "À mon niveau, mon équipe limite déjà les requêtes au strict minimum, ce qu’impose le RGPD avec le principe de minimisation des données. Ce geste coche les trois cases ESG : la conformité pour la gouvernance, la vie privée des clients pour le social, et moins de ressources consommées pour l’environnement."
+      notes: "À mon niveau, mon équipe limite déjà les requêtes au strict minimum, comme le demande le RGPD avec le principe de minimisation des données. Ce geste touche les trois critères ESG : la conformité pour la gouvernance, la vie privée pour le social, et moins de ressources consommées pour l’environnement."
     },
 
     {
@@ -153,14 +174,37 @@ window.DECK = {
             { label: "2025", value: 437, tone: "e" }
           ] },
           { type: "rows", center: true, items: [
-            { icon: "fire-flame-simple", tone: "e", value: "−37,5 %", text: "de gaz par rapport à 2024" },
+            { icon: "fire-flame-simple", tone: "e", value: "−37,5 %", text: "de gaz, et 7 chaudières remplacées par des pompes à chaleur" },
             { icon: "car-side", tone: "e", value: "63 sur 122", text: "véhicules de la flotte sont électriques" },
             { icon: "users", tone: "e", value: "1 022", text: "trajets en covoiturage, 4,8 t de CO2 évitées" }
           ] }
         ] }
       ],
-      source: "À noter : l’électricité augmente de 10,25 %, surtout à cause des bornes de recharge. Source : rapport 2025, p. 53 et 59",
-      notes: "Côté environnement, les émissions directes de la caisse passent de 752 à 437 tonnes équivalent CO2, soit une baisse d’environ 42 %. La consommation de gaz recule fortement, la moitié de la flotte est électrique et le covoiturage a démarré. Seul point en hausse : l’électricité, surtout à cause des bornes de recharge."
+      source: "Source : rapport annuel 2025 de la caisse, partie environnement",
+      notes: "Côté environnement, le rapport annuel montre que les émissions directes de la caisse, c’est-à-dire le chauffage au gaz et le carburant de la flotte, passent de 752 à 437 tonnes équivalent CO2, soit une baisse d’environ 42 %. La consommation de gaz recule fortement, notamment parce que sept chaudières ont été remplacées par des pompes à chaleur. La moitié de la flotte est électrique et le covoiturage entre collègues a démarré."
+    },
+
+    {
+      id: "energie",
+      kicker: { mark: "E", tone: "e", label: "Environnement" },
+      title: "Le parc photovoltaïque d’Évreux",
+      rows: [
+        { blocks: [
+          { type: "stat", value: "1 400 m²", text: "d’ombrières photovoltaïques sur le parking du site d’Évreux" },
+          { type: "stat", value: "Mai 2025", text: "mise en service, après des travaux lancés en 2024" },
+          { type: "stat", value: "231 000 kWh", text: "produits pendant les 8 premiers mois" }
+        ] },
+        { grow: true, blocks: [
+          { type: "card", icon: "bullseye", tone: "e", title: "À quoi il sert", items: [
+            "Couvrir une partie des besoins en électricité du site d’Évreux et des agences proches",
+            "Produire sur place une énergie renouvelable",
+            "Un parking en béton drainant : l’eau de pluie s’infiltre, moins de risques d’inondation et d’îlots de chaleur"
+          ] },
+          { type: "card", style: "deep", icon: "plug", tone: "e", title: "Et l’électricité achetée ?", text: "Depuis 2018, un contrat EDF passé par le Groupe fournit une électricité 100 % verte, d’origine hydraulique française. Le gaz est couvert par une offre compensée carbone." }
+        ] }
+      ],
+      source: "Source : rapport annuel 2025 de la caisse, partie environnement",
+      notes: "Le parc photovoltaïque d’Évreux est un projet de la caisse pour ses propres bâtiments : des ombrières de panneaux solaires sur près de 1 400 mètres carrés de parking, mises en service en mai 2025. En huit mois, elles ont produit 231 000 kilowattheures, qui couvrent une partie des besoins du site d’Évreux et des agences voisines. Le parking a aussi été refait en béton drainant, qui laisse l’eau de pluie s’infiltrer. Pour l’électricité achetée, la caisse a depuis 2018 un contrat EDF 100 % vert, d’origine hydraulique française. À ne pas confondre avec les 4 989 clients conseillés : le parc réduit l’empreinte de la caisse elle-même, alors que le conseil aide les clients dans leur propre transition. Ce sont deux actions différentes du même objectif."
     },
 
     {
@@ -168,20 +212,21 @@ window.DECK = {
       kicker: { mark: "E", tone: "e", label: "Environnement · à mon échelle" },
       title: "À mon échelle : un code plus sobre",
       rows: [
-        { blocks: [
+        { cols: "2fr 3fr", blocks: [
           { type: "rows", title: "Le cadre du Groupe", items: [
-            { icon: "leaf", tone: "e", text: "Le Groupe encourage l’écoconception du numérique (rapport, p. 52)" },
-            { icon: "laptop", tone: "e", text: "Les ordinateurs de la caisse sont gardés 5 ans au lieu de 4 (p. 54)" }
+            { icon: "leaf", tone: "e", text: "Le Groupe encourage l’écoconception et la sobriété du numérique" },
+            { icon: "laptop", tone: "e", text: "Les ordinateurs de la caisse sont gardés 5 ans au lieu de 4" }
           ] },
           { type: "rows", title: "Mes actions", items: [
-            { icon: "database", text: "Requêtes réduites au strict minimum, déjà en place" },
-            { icon: "broom", text: "Ménage dans mes mails, fichiers et environnements de test" },
-            { icon: "code", text: "Traitements et journaux allégés dans mon code" }
+            { icon: "database", text: "Des requêtes réduites au strict minimum" },
+            { icon: "layer-group", text: "Beaucoup de cache, pour ne pas refaire des calculs inutiles" },
+            { icon: "code", text: "Des traitements et des journaux allégés" },
+            { icon: "broom", text: "Du ménage dans mes mails, fichiers et environnements de test" }
           ] }
         ] },
-        { end: true, blocks: [{ type: "todo", label: "Mes mesures", text: "[__ Go supprimés] · temps de traitement : [__ s avant → __ s après]" }] }
+        { end: true, blocks: [{ type: "thread", text: "Un calcul évité, ce sont des serveurs moins sollicités et de l’électricité économisée" }] }
       ],
-      notes: "Le Groupe encourage l’écoconception et la caisse garde ses ordinateurs un an de plus. À mon échelle, je réduis les requêtes, je fais le ménage dans mes données et j’allège mes traitements. Avant l’oral : remplacer les crochets de l’encadré « Mes mesures » par les chiffres réellement mesurés, ou supprimer l’encadré."
+      notes: "Le Groupe encourage l’écoconception du numérique, et la caisse garde ses ordinateurs un an de plus. À mon échelle, dans les applications internes : nous réduisons les requêtes au strict minimum, et nous utilisons beaucoup de cache, c’est-à-dire que nous gardons en mémoire un résultat déjà calculé au lieu de le recalculer à chaque fois. J’allège aussi mes traitements et je fais le ménage dans mes données."
     },
 
     {
@@ -196,83 +241,110 @@ window.DECK = {
           ] },
           { type: "tiles", items: [
             { value: "5,23 %", text: "de salariés en situation de handicap (4,31 % en 2024)" },
-            { value: "93/100", text: "à l’index égalité femmes-hommes (2024)" },
-            { value: "6,66 %", text: "d’absentéisme (8,58 % en 2024)" },
-            { value: "5 jours", text: "de mécénat de compétences par an et par salarié" }
+            { value: "93/100", text: "à l’index égalité femmes-hommes" },
+            { value: "52 %", text: "de femmes parmi les jeunes cadres" },
+            { value: "97,7 %", text: "des habitants à moins de 15 minutes d’un point de service" }
           ] }
         ] }
       ],
-      source: "Source : rapport financier annuel 2025, p. 76, 81, 95 et 98 ; rapport sur le gouvernement d’entreprise",
-      notes: "Sur le social, plusieurs indicateurs progressent : 243 jeunes accueillis pour un objectif de 180, une part de salariés en situation de handicap en hausse, un bon index d’égalité et un absentéisme en baisse. Chaque salarié peut aussi donner 5 jours par an à une association, sur son temps de travail."
+      source: "Source : rapport annuel 2025 de la caisse, partie sociale et bilan de la mission",
+      notes: "Sur le social, le rapport montre plusieurs progrès : 243 jeunes accueillis en stage ou en alternance pour un objectif de 180, une part de salariés en situation de handicap en hausse, un bon index d’égalité femmes-hommes et une majorité de femmes parmi les jeunes cadres. Côté clients, presque tous les habitants ont un point de service à moins d’un quart d’heure."
     },
 
     {
-      id: "critique",
-      kicker: { mark: "S", tone: "s", label: "Social · regard critique" },
-      title: "Un climat social sous tension",
+      id: "mecenat",
+      kicker: { mark: "S", tone: "s", label: "Social · engagement citoyen" },
+      title: "Mécénat : des exemples concrets",
       rows: [
-        { cols: "2fr 3fr", blocks: [
-          { type: "alert", value: "45 %", text: "de salariés en grève au débrayage du 22 janvier 2026, selon les syndicats", cite: "France 3 Normandie, janvier 2026" },
-          { type: "rows", center: true, items: [
-            { icon: "triangle-exclamation", tone: "r", text: "Écart de rémunération femmes-hommes : 11,02 %" },
-            { icon: "triangle-exclamation", tone: "r", text: "Top management : 2 femmes sur 9" },
-            { icon: "triangle-exclamation", tone: "r", text: "Mécénat de compétences : 267 h en près d’un an, environ 0,4 % du temps possible (estimation)" }
-          ], thread: "La mission fixe un cap ; l’adhésion des salariés reste un enjeu" }
+        { blocks: [
+          { type: "stat", value: "1 %", text: "du résultat versé chaque année à un fonds de mécénat" },
+          { type: "stat", value: "1,4 M€", text: "redistribués à 1 000 actions dans l’Eure et la Seine-Maritime" },
+          { type: "stat", value: "≈ 200", text: "salariés inscrits au mécénat de compétences, environ 10 %" }
+        ] },
+        { grow: true, blocks: [
+          { type: "card", icon: "hand-holding-heart", tone: "s", title: "Des actions soutenues", items: [
+            "« Jeu, santé et match » : du sport adapté et gratuit pour des femmes suivies pour un cancer du sein",
+            "La fondation FARM, pour l’agriculture et la ruralité dans le monde"
+          ] },
+          { type: "card", icon: "people-carry-box", tone: "s", title: "Des missions de salariés", items: [
+            "La Cravate solidaire : coaching en image de personnes en réinsertion",
+            "Secours catholique : un partenariat avec une salle de spectacle",
+            "En fin de carrière : détachement à temps plein dans une association, salaire maintenu"
+          ] }
         ] }
       ],
-      source: "Sources : rapport 2025, p. 92 et 99 ; publication LinkedIn de la caisse, début 2026",
-      notes: "Un regard critique est nécessaire. En janvier 2026, selon les syndicats, 45 % des salariés ont débrayé ; la presse évoque des hausses de salaire jugées insuffisantes et des réorganisations. L’écart de rémunération femmes-hommes reste de 11 %, le top management compte 2 femmes sur 9, et le mécénat de compétences reste peu utilisé : 267 heures, environ 0,4 % du temps disponible selon mon estimation à 7 heures par jour. Être société à mission ne règle pas tout."
+      source: "Sources : L’Union agricole, mai 2026 ; creditagricole.info, décembre 2025 et septembre 2026 ; rapport annuel 2025",
+      notes: "Depuis le passage en société à mission, 1 % du résultat est versé chaque année à un fonds de mécénat : 1,4 million d’euros ont été redistribués à un millier d’actions sur les deux départements. Par exemple, le programme Jeu, santé et match, porté par le club de tennis de Mont-Saint-Aignan, propose du sport adapté et gratuit à des femmes suivies pour un cancer du sein. Depuis mai 2025, chaque salarié peut aussi donner cinq jours par an à une association, sur son temps de travail : près de 200 se sont inscrits. Une collègue coache par exemple des personnes en réinsertion avec La Cravate solidaire. En fin de carrière, on peut même être détaché à temps plein dans une association, jusqu’à trois ans avant la retraite."
     },
 
     {
       id: "accessibilite",
-      kicker: { mark: "S", tone: "s", label: "Social · à mon échelle" },
-      title: "À mon échelle : un numérique accessible",
+      kicker: { mark: "S", tone: "s", label: "Social · clients" },
+      title: "Un numérique accessible, mis en place par le Groupe",
       rows: [
         { cols: "2fr 3fr", blocks: [
-          { type: "card", style: "deep", icon: "universal-access", tone: "s", title: "Une obligation depuis 2025", text: "Depuis le 28 juin 2025, les services bancaires en ligne doivent être accessibles aux personnes handicapées (directive européenne)." },
-          { type: "rows", grid: true, title: "Pour une personne aveugle", items: [
+          { type: "card", style: "deep", icon: "universal-access", tone: "s", title: "Une obligation depuis 2025", text: "Depuis le 28 juin 2025, les services bancaires en ligne doivent être accessibles aux personnes handicapées. La caisse cite ses numéros d’appel, ses parcours digitaux et sa plateforme de sinistres." },
+          { type: "rows", grid: true, title: "Ce que cela demande, par exemple pour une personne aveugle", items: [
             { icon: "volume-high", tone: "s", text: "Compatibilité avec les lecteurs d’écran" },
             { icon: "image", tone: "s", text: "Textes alternatifs pour les images" },
             { icon: "keyboard", tone: "s", text: "Navigation complète au clavier" },
             { icon: "list-ol", tone: "s", text: "Titres et ordre de lecture logiques" }
-          ], thread: "Les sites clients sont gérés au niveau national : j’applique ces règles dans ce que je développe." }
+          ], thread: "Ce n’est pas mon équipe : le Groupe l’applique sur ses sites et applications publics." }
         ] }
       ],
-      source: "Source : Mon Parcours Handicap et DGCCRF, directive européenne sur l’accessibilité",
-      notes: "Le social, c’est aussi l’inclusion des clients. Depuis juin 2025, une directive européenne impose aux services bancaires en ligne d’être accessibles. Pour une personne aveugle, cela veut dire un site lisible par un lecteur d’écran, des textes alternatifs, une navigation au clavier et une structure logique. Les sites clients sont gérés au national, donc j’applique ces règles dans ce que je développe moi-même."
+      source: "Sources : Mon Parcours Handicap, directive européenne sur l’accessibilité ; rapport annuel 2025 de la caisse",
+      notes: "Le social, c’est aussi l’inclusion des clients. Depuis juin 2025, une directive européenne impose aux services bancaires en ligne d’être accessibles. Le rapport annuel cite l’accessibilité des numéros d’appel, des parcours digitaux et de la plateforme de gestion des sinistres. Pour une personne aveugle, cela veut dire un site lisible par un lecteur d’écran, des textes alternatifs, une navigation au clavier et une structure logique. Ce n’est pas mon équipe qui le fait : c’est le Groupe qui le met en place sur les sites et applications publics."
+    },
+
+    {
+      id: "progres",
+      kicker: { mark: "5", label: "Bilan · regard critique" },
+      title: "Des axes de progrès, identifiés par l’entreprise",
+      rows: [
+        { cols: "3fr 2fr", grow: true, mid: true, blocks: [
+          { type: "rows", center: true, items: [
+            { mark: "E", tone: "e", text: "Électricité en hausse d’environ 10 %, liée aux bornes de recharge de la flotte électrique" },
+            { mark: "E", tone: "e", text: "28 chaudières au gaz restent à remplacer ; le site de Bois-Guillaume sera rénové en 2027" },
+            { mark: "S", tone: "s", text: "Mécénat de compétences lancé en 2025 : environ 10 % des salariés inscrits, de la marge pour aller plus loin" },
+            { mark: "G", tone: "g", text: "Ambition 2026 : mobiliser plus largement salariés et élus" }
+          ] },
+          { type: "card", style: "deep", icon: "binoculars", tone: "s", title: "Le rôle du comité de mission", text: "Il se décrit comme une « vigie critique » : il évalue les objectifs, les indicateurs et les actions, pour pousser l’entreprise à progresser." }
+        ] }
+      ],
+      source: "Sources : rapport annuel 2025 de la caisse ; creditagricole.info, décembre 2025",
+      notes: "Pour garder un regard critique, j’ai retenu les axes de progrès que l’entreprise publie elle-même. L’électricité augmente, mais c’est la conséquence de l’électrification de la flotte. Il reste 28 chaudières au gaz, et la rénovation du siège est prévue pour 2027. Le mécénat de compétences est récent : environ un salarié sur dix est inscrit, il y a donc de la marge. Et le comité de mission fixe comme ambition pour 2026 de mobiliser plus largement. C’est justement son rôle de vigie : être société à mission, c’est accepter d’être évalué."
     },
 
     {
       id: "retour-experience",
-      kicker: { mark: "5", label: "Retour d’expérience" },
+      kicker: { mark: "5", label: "Bilan · retour d’expérience" },
       title: "Réussites, limites, pistes",
       rows: [
         { blocks: [
           { type: "card", icon: "circle-check", tone: "e", title: "Réussites", items: [
-            "État des lieux complet de l’entreprise",
-            "Lien concret entre mon métier et la RSE",
-            "Actions personnelles mesurables"
+            "Un état des lieux complet de l’entreprise à mission",
+            "Un lien concret entre mon métier et la RSE",
+            "Des gestes déjà en place : données, requêtes, cache"
           ] },
           { type: "card", icon: "triangle-exclamation", tone: "r", title: "Limites", items: [
-            "Alternant : peu de leviers sur l’équipe",
+            "Alternant : je ne peux rien imposer à mon équipe",
             "Une grande structure, longue à faire évoluer",
-            "Sites clients gérés au national"
+            "Sites et applications clients gérés au national"
           ] },
           { type: "card", icon: "lightbulb", tone: "s", title: "Pistes", items: [
-            "Proposer un atelier facultatif (Fresque du Numérique)",
-            "Participer au Digital Cleanup Day",
-            "Utiliser le mécénat de compétences"
+            "Proposer un atelier facultatif, comme la Fresque du Numérique",
+            "Partager nos pratiques de sobriété avec d’autres équipes",
+            "Utiliser mes 5 jours de mécénat de compétences"
           ] }
         ] }
       ],
-      notes: "Réussites : un état des lieux complet et un lien concret avec mon métier. Limites : en tant qu’alternant, je ne peux rien imposer, l’entreprise est grande et les sites clients ne dépendent pas de mon équipe. Pistes : avec plus de marge, je proposerais un atelier facultatif comme la Fresque du Numérique, une participation au Digital Cleanup Day ou l’utilisation du mécénat de compétences."
+      notes: "Réussites : un état des lieux complet de l’entreprise et un lien concret avec mon métier, avec des gestes déjà en place. Limites : en tant qu’alternant, je ne peux rien imposer, l’entreprise est grande et les sites clients ne dépendent pas de mon équipe. Pistes : proposer un atelier facultatif comme la Fresque du Numérique, partager nos pratiques de cache et de sobriété avec d’autres équipes, et utiliser moi-même le mécénat de compétences."
     },
 
     {
       id: "competences",
       kicker: { mark: "6", label: "Compétences" },
-      title: "Ce que je retiens comme futur manager",
+      title: "Ce que je retiens pour la suite",
       rows: [
         { blocks: [
           { type: "rows", title: "Compétences acquises", items: [
@@ -281,14 +353,14 @@ window.DECK = {
             { icon: "magnifying-glass", text: "Garder un regard critique et nuancé" },
             { icon: "bullseye", text: "Structurer et présenter un projet" }
           ] },
-          { type: "card", style: "deep", title: "Ma posture de manager éthique", checks: [
-            "Montrer l’exemple avant de demander",
+          { type: "card", style: "deep", title: "Ma posture professionnelle", text: "Dans mes futurs postes de développeur, je garde trois réflexes :", checks: [
+            "Appliquer à mon niveau avant de proposer aux autres",
             "Proposer sans imposer",
-            "Mesurer pour progresser"
+            "Choisir la solution la plus sobre quand elle suffit"
           ] }
         ] }
       ],
-      notes: "Ce projet m’a appris à lire un rapport de durabilité, à relier la RSE à mon métier technique et à garder un regard critique. Comme futur manager, je retiens trois principes : montrer l’exemple, proposer sans imposer, et mesurer pour progresser."
+      notes: "Ce projet m’a appris à lire un rapport de durabilité, à relier la RSE à mon métier technique et à garder un regard nuancé. Pour la suite, dans mes futurs postes de développeur, je garde trois réflexes : appliquer à mon niveau avant de proposer aux autres, proposer sans imposer, et choisir la solution la plus sobre quand elle suffit."
     },
 
     {
@@ -306,11 +378,14 @@ window.DECK = {
       title: "Sources",
       rows: [
         { blocks: [{ type: "links", items: [
-          { text: "Crédit Agricole Normandie-Seine, rapport financier annuel 2025, avec le rapport de durabilité" },
-          { text: "France 3 Normandie, article sur le débrayage du 22 janvier 2026", url: "https://france3-regions.franceinfo.fr/normandie/seine-maritime/rouen/un-mouvement-de-greve-inedit-au-credit-agricole-pourquoi-les-salaries-ont-ete-nombreux-a-debrayer-ce-jeudi-3286368.html" },
+          { text: "Crédit Agricole Normandie-Seine, rapport financier annuel 2025, avec le rapport de durabilité et le bilan de la mission" },
+          { text: "Convocation à l’assemblée générale extraordinaire du 13 juin 2024 (statut de société à mission)", url: "https://rendementbourse.com/ccn-crcam-norm-seine/assemblee-generale" },
+          { text: "L’Union agricole, « Le CA Normandie-Seine amplifie ses accompagnements », mai 2026", url: "https://www.union-agricole.fr/le-ca-normandie-seine-amplifie-ses-accompagnements" },
+          { text: "La Gazette, soutien aux entreprises et projets locaux en 2025, février 2026", url: "https://www.lagazettefrance.fr/article/en-2025-le-credit-agricole-normandie-seine-a-poursuivi-son-soutien-aux-entreprises-et-projets-locaux" },
+          { text: "Rouen Normandy Invest, projets de territoire de la caisse, février 2026", url: "https://www.rouennormandyinvest.com/actualites/a-rouen-le-credit-agricole-normandie-seine-accompagne-entreprises-et-projets-de-territoire/" },
+          { text: "creditagricole.info, le mécénat de compétences au Crédit Agricole Normandie-Seine, décembre 2025", url: "https://www.creditagricole.info/articles/le-mecenat-de-competences-nouvel-outil-dengagement-au-credit-agricole-normandie-seine/" },
+          { text: "creditagricole.info, « Jeu, santé et match », septembre 2026", url: "https://www.creditagricole.info/articles/jeu-sante-et-match-un-reel-soin-de-support-face-au-cancer-du-sein/" },
           { text: "Mon Parcours Handicap, entrée en vigueur de la directive européenne sur l’accessibilité, 2025", url: "https://www.monparcourshandicap.gouv.fr/actualite/accessibilite-numerique-et-handicap-entree-en-vigueur-de-leaa" },
-          { text: "L’Union agricole, article sur les agences et le mécénat de la caisse, mai 2026", url: "https://www.union-agricole.fr/le-ca-normandie-seine-amplifie-ses-accompagnements" },
-          { text: "Publication LinkedIn sur le mécénat de compétences (267 h), début 2026", url: "https://www.linkedin.com/in/nicolas-lemarchand/" },
           { text: "Commission européenne (2011), définition de la RSE ; norme ISO 26000" }
         ] }] }
       ],

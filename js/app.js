@@ -8,8 +8,17 @@
   const D = window.DECK;
   const $ = (id) => document.getElementById(id);
 
+  // Typographie française automatique : espaces insécables avant « : ; ? ! » et dans
+  // les nombres (1 878, 1,2 M€, 42 %), traits d'union insécables dans les noms propres
+  // (Normandie-Seine, Bois-Guillaume) pour qu'ils ne soient jamais coupés en fin de ligne.
+  const fr = (s) => s
+    .replace(/ ([:;?!»])/g, "\u00a0$1")
+    .replace(/([«≈]) /g, "$1\u00a0")
+    .replace(/(\d) (?=\d{3}(?!\d)|M€|%|kWh|m²|t\b)/g, "$1\u00a0")
+    .replace(/(\p{L})-(?=\p{Lu})/gu, "$1\u2011");
+
   // Tout texte venant de slides.js est échappé : il reste du texte, jamais du code.
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = (s) => fr(String(s ?? "")).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const tone = (t) => (["g", "e", "s", "r"].includes(t) ? " " + t : "");
   const num = (n) => (typeof n === "number" ? n.toLocaleString("fr-FR") : esc(n));
   const icon = (name, t) => `<span class="ic${tone(t)}" aria-hidden="true"><i class="fa-solid fa-${esc(name)}"></i></span>`;
@@ -77,9 +86,17 @@
       <div class="pills">${b.pills.map((p) => `<span class="pill">${mark(p.mark, p.tone)}${esc(p.label)}</span>`).join("")}</div>
     </div>`,
 
-    toc: (b) => `<div class="toc">${b.items.map((t) => `<div class="ti">${mark(t.mark, t.tone, " lg")}<div><h3>${esc(t.title)}</h3><p class="txt">${esc(t.text)}</p></div></div>`).join("")}</div>`,
-
-    todo: (b) => `<p class="todo"><b>${esc(b.label)}</b>${esc(b.text)}</p>`,
+    // Sommaire lu de haut en bas ; les étapes marquées group: true sont réunies dans un encadré
+    toc: (b) => {
+      const item = (t) => `<div class="ti">${mark(t.num, t.tone, " lg")}<div>
+        <h3>${esc(t.title)}${t.tag ? `<span class="tag${tone(t.tone)}">${esc(t.tag)}</span>` : ""}</h3>
+        <p class="txt">${esc(t.text)}</p></div></div>`;
+      let html = "", grp = [];
+      const flush = () => { if (grp.length) html += `<div class="tgrp"><p class="tgl">${esc(b.group)}</p>${grp.join("")}</div>`; grp = []; };
+      b.items.forEach((t) => { if (t.group) grp.push(item(t)); else { flush(); html += item(t); } });
+      flush();
+      return `<div class="toc">${html}</div>`;
+    },
 
     links: (b) => `<ul class="links">${b.items.map((l) => `<li>${/^https:\/\//.test(l.url || "")
       ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a>`
@@ -93,19 +110,19 @@
   const cover = (s, i) => `<section class="slide dark cover" id="${esc(s.id)}" ${label(i)}>
     <div class="frame">
       <div class="cv">
+        <div class="orbs" aria-hidden="true"><span class="orb e">E</span><span class="orb s">S</span><span class="orb g">G</span></div>
         ${s.eyebrow ? `<p class="eyebrow">${esc(s.eyebrow)}</p>` : ""}
         <h1>${esc(s.title)}</h1>
         ${s.subtitle ? `<p class="sub">${esc(s.subtitle)}</p>` : ""}
         ${s.byline ? `<p class="by">${s.byline.map((l, k) => (k === 0 ? `<b>${esc(l)}</b>` : esc(l))).join("<br>")}</p>` : ""}
       </div>
-      <div class="orbs" aria-hidden="true"><span class="orb g">G</span><span class="orb e">E</span><span class="orb s">S</span></div>
     </div>
   </section>`;
 
   const content = (s, i) => {
     const k = s.kicker ? `<p class="kick">${s.kicker.mark ? mark(s.kicker.mark, s.kicker.tone) : ""}<span>${esc(s.kicker.label)}</span></p>` : "";
     const rows = (s.rows || []).map((r) => {
-      const cls = `row${r.grow ? " grow" : ""}${r.end ? " end" : ""}`;
+      const cls = `row${r.grow ? " grow" : ""}${r.end ? " end" : ""}${r.mid ? " mid" : ""}`;
       const c = cols(r.cols) || r.blocks.map(() => "minmax(0,1fr)").join(" ");
       return `<div class="${cls}" style="--cols:${esc(c)}">${r.blocks.map((b) => (B[b.type] || B.text)(b)).join("")}</div>`;
     }).join("");
