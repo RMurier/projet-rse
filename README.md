@@ -13,7 +13,7 @@ Les polices Inter et Space Grotesk viennent de Google Fonts. Sans Internet, la p
 
 ## Mise en ligne automatique
 
-Le fichier `.github/workflows/pages.yml` publie la présentation sur GitHub Pages à chaque push sur `main` : https://rmurier.github.io/projet-rse/
+Le fichier `.github/workflows/pages.yml` publie la présentation sur GitHub Pages à chaque push sur `master` : https://rmurier.github.io/projet-rse/
 Une seule fois, dans le dépôt : Settings › Pages › Source : « GitHub Actions ». Le déploiement prend environ une minute (onglet Actions).
 
 ## Pendant l'oral
