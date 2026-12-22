@@ -1,6 +1,6 @@
 # Présentation RSE en HTML
 
-Diaporama de 19 diapositives pour l'oral du projet RSE (CESI).
+Diaporama de 21 diapositives pour l'oral du projet RSE (CESI).
 HTML, CSS et JavaScript simples, sans outil de compilation : il suffit d'un navigateur.
 
 ## Ouvrir la présentation
@@ -82,7 +82,7 @@ Pour la couverture et la conclusion : `layout: "cover"` avec `eyebrow`, `title`,
 | `esg` | `title`, `note`, `pills` : `{ mark, tone, label }` | Bandeau E, S, G |
 | `toc` | `group` (titre de l'encadré), `items` : `{ num, tone, tag, title, text, group }` ; les étapes avec `group: true` sont réunies dans l'encadré | Sommaire lu de haut en bas |
 | `thread` | `text` | Phrase clé sur fond clair |
-| `links` | `items` : `{ text, url }` | Liste de sources (liens https) |
+| `links` | `items` : `{ text, url }`, `cols: 2` pour deux colonnes | Liste de sources (liens https) |
 | `text` | `text` | Paragraphe simple |
 
 Pour ajouter un type de bloc : écrire sa fonction de rendu dans l'objet `B` de `js/app.js`, puis son style dans `css/styles.css`.

@@ -98,7 +98,7 @@
       return `<div class="toc">${html}</div>`;
     },
 
-    links: (b) => `<ul class="links">${b.items.map((l) => `<li>${/^https:\/\//.test(l.url || "")
+    links: (b) => `<ul class="links${b.cols === 2 ? " two" : ""}">${b.items.map((l) => `<li>${/^https:\/\//.test(l.url || "")
       ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text)}</a>`
       : esc(l.text)}</li>`).join("")}</ul>`,
   };
